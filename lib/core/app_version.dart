@@ -8,10 +8,10 @@
 library;
 
 /// Semantic version, e.g. `1.0.0`. Mirrors `version:` in pubspec.yaml.
-const String appVersion = '1.0.0';
+const String appVersion = '1.0.1';
 
 /// Build number, e.g. `1`. Mirrors the `+N` suffix in pubspec.yaml.
-const int appBuildNumber = 1;
+const int appBuildNumber = 2;
 
 /// Display string, e.g. `1.0.0+1`.
 const String appVersionDisplay = '$appVersion+$appBuildNumber';

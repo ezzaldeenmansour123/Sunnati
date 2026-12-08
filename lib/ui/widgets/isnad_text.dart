@@ -236,8 +236,18 @@ class _InteractiveIsnadTextState extends State<InteractiveIsnadText> {
       r.dispose();
     }
     _recognizers.clear();
+    // Explicit fontFamily + color: material_ui's RichText does not
+    // merge DefaultTextStyle, so an unspecified family/color resolves
+    // to white platform-default text — invisible on the ivory card
+    // (found 2026-12-08 while rendering marketing captures; matches
+    // the matn Text style in hadith_reader_screen.dart).
     final baseStyle = widget.style ??
-        const TextStyle(fontSize: 20, height: 1.9);
+        const TextStyle(
+          fontFamily: SunnatiTheme.fontFamily,
+          color: SunnatiColors.ink,
+          fontSize: 20,
+          height: 1.9,
+        );
     // Cached parse (see [_ensureParsedSpans]): a tap toggle or a
     // parent rebuild reuses these spans — no re-parsing here.
     _ensureParsedSpans();
