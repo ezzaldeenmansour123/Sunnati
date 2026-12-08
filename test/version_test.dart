@@ -9,6 +9,6 @@ void main() {
 
   test('display string combines version and build number', () {
     expect(appVersionDisplay, '$appVersion+$appBuildNumber');
-    expect(appVersionDisplay, '1.0.0+1');
+    expect(appVersionDisplay, '1.0.1+2');
   });
 }
