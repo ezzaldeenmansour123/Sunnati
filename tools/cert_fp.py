@@ -12,8 +12,8 @@ import zipfile
 
 # APK signing block magic
 MAGIC = b"APK Sig Block 42"
-# Signer block IDs: 0x7109871a = v2, 0x7172571a = v3, 0x1b93ad61 = v3.1
-SIGNER_IDS = {0x7109871A, 0x7172571A, 0x1B93AD61}
+# Signer block IDs: 0x7109871a = v2, 0xf05368c0 = v3, 0x1b93ad61 = v3.1
+SIGNER_IDS = {0x7109871A, 0xF05368C0, 0x1B93AD61}
 
 
 def find_signing_block(data: bytes):
@@ -50,9 +50,11 @@ def parse_signers(block: bytes):
 
 def parse_v2_signers(value: bytes):
     """v2 block value: sequence of signers; each signer has a cert list.
-    Returns list of cert DER bytes."""
+    Returns list of cert DER bytes.
+    NOTE: the block value starts with a 4-byte length of the whole
+    signer sequence, then the length-prefixed signers."""
     certs = []
-    pos = 0
+    pos = 4
     # signer: length-prefixed; inside: signed_data_len, signed_data,
     # public_key_len, public_key, then... actually v2 signer:
     #   length(4) | signed_data | ... — we walk length-prefixed fields.
@@ -96,9 +98,11 @@ def parse_v3_signers(value: bytes):
     """v3 block value: sequence of signers; each signer:
     length(4) | signed_data_len(4) | signed_data | min_sdk(4) | max_sdk(4)
     | public_key_len(4) | public_key.
-    signed_data: digests_len(4) | digests | certs_len(4) | certs..."""
+    signed_data: digests_len(4) | digests | certs_len(4) | certs...
+    NOTE: the block value starts with a 4-byte length of the whole
+    signer sequence, then the length-prefixed signers."""
     certs = []
-    pos = 0
+    pos = 4
     n = len(value)
     while pos + 4 <= n:
         signer_len = struct.unpack_from("<I", value, pos)[0]
