@@ -1,0 +1,28 @@
+{
+ "built": "2026-11-26",
+ "file": "assets/narrators.db",
+ "size_bytes": 3416064,
+ "sha256": "9e9e2eedb562a006e7258aa330783954e1230a6f4fa15a5c6d5f31dac4c3bd73",
+ "counts": {
+  "narrators": 500,
+  "narrator_grades": 500,
+  "narrator_aliases": 772,
+  "narrator_scholars": 501,
+  "narrator_teachers": 0,
+  "narrator_students": 0,
+  "narrator_sources": 500,
+  "narrator_identity_matches": 7808,
+  "scholars": 2,
+  "sources": 1
+ },
+ "linked_verified_rows": 1464,
+ "alias_rows": 772,
+ "kitab_gate": "طلب تأكيد الترخيص إلى KITAB (kitab@aku.edu) لم يُرسل بعد وما زال بلا رد — لكن مالك التطبيق أمر بتاريخ 2026-11-26 بتضمين قاعدة الرواة داخل التطبيق (تجاوز موثّق للبوابة)؛ لا تُنشر هذه القاعدة أبداً كملف مستقل في إصدار library-v1 العام.",
+ "source_sha256": "178d493bd150032bc64a81ed4397d7e4a828209ee690deed283c1e63cada4637",
+ "notes": [
+  "ids are core ranks 1..500 (own sequential ids, not Taqrib numbers)",
+  "death_hijri is the full year only; partial years stored as NULL",
+  "grade speaker is Ibn Hajar for 499 rows, Yahya ibn Ma'in for #2612 (rank 119)",
+  "narrator_teachers / narrator_students are empty by design (Taqrib does not provide them)"
+ ]
+}
